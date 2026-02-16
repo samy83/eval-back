@@ -1,0 +1,92 @@
+openapi: 3.0.1
+info:
+  title: Java eval API
+  description: Java eval API
+  version: "1.0"
+servers:
+  - url: https://$(catalog.host)/java-eval-api
+
+tags:
+  - name: InfoController
+  - name: PersonsController
+paths:
+  /java-eval-api/ping:
+    get:
+      operationId: ping
+      summary: Ping api
+      description: Should answer when the path is ready
+      tags:
+        - InfoController
+      responses:
+        204:
+          description: Ping
+          content: { }
+  /java-eval-api/persons:
+    post:
+      operationId: DisplayPersons
+      summary: Mirror the input body
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Person'
+      tags:
+        - PersonsController
+      responses:
+        200:
+          description: List of persons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonsWithCount'
+        400:
+          description: Error Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        500:
+          description: Error Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+    Person:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+    PersonsWithCount:
+      type: object
+      properties:
+        persons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Person'
+        count:
+          type: integer
+    AgesResponse:
+      type: object
+      properties:
+        countInput:
+          type: integer
+          description: The number of initial persons
+        countOutput:
+          type: integer
+          description: The number of final age values
+        ages:
+          type: array
+          items:
+            type: integer
+

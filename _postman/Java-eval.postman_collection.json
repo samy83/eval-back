@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "a1460be2-1cb8-40da-839f-f15cceebc2bf",
+    "name": "Java-eval",
+    "description": "# The java-evaluation collection\n\nThis collection contains the path(s) you backend should implement.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25722634"
+  },
+  "item": [
+    {
+      "name": "Ping",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/java-eval-api/ping",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "java-eval-api",
+            "ping"
+          ]
+        },
+        "description": "Check that your backend is up and ready."
+      },
+      "response": []
+    },
+    {
+      "name": "POST persons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n    {\n        \"name\": \"toto\",\n        \"age\": 8\n    },\n    {\n        \"name\": \"toto\",\n        \"age\": 8\n    },\n    {\n        \"name\": \"tata\",\n        \"age\": 28\n    }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/java-eval-api/persons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "java-eval-api",
+            "persons"
+          ]
+        },
+        "description": "Exemple route, it answers the outgoing HTTTP header when the backend call http://httpbin.org/get"
+      },
+      "response": []
+    },
+    {
+      "name": "POST ages",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n    {\n        \"name\": \"toto\",\n        \"age\": 8\n    },\n    {\n        \"name\": \"toto\",\n        \"age\": 8\n    },\n    {\n        \"name\": \"tata\",\n        \"age\": 28\n    }\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/java-eval-api/persons/ages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "java-eval-api",
+            "persons",
+            "ages"
+          ]
+        },
+        "description": "Exemple route, it answers the outgoing HTTTP header when the backend call http://httpbin.org/get"
+      },
+      "response": []
+    }
+  ]
+}
