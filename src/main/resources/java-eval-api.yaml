@@ -53,6 +53,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /java-eval-api/persons/ages:
+    post:
+      operationId: GetAges
+      summary: Extract unique ages from persons
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Person'
+      tags:
+        - PersonsController
+      responses:
+        200:
+          description: List of unique ages with counts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgesResponse'
+        400:
+          description: Error Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        500:
+          description: Error Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     Error:
